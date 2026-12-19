@@ -6,10 +6,21 @@ architecture boundaries; `src/features/notes` is the reference feature.
 
 ## Start a new project
 
+Pick one way to create it:
+
 ```bash
+# A GitHub repo and a local clone in one step (needs the GitHub CLI, signed in)
 gh repo create my-app --private --template emirsalihgmrk/nextjs-starter --clone
+cd my-app && pnpm install
+
+# Local only, no sign-in needed; installs dependencies and starts a fresh git history
+pnpm create next-app@latest my-app -e https://github.com/emirsalihgmrk/nextjs-starter --use-pnpm
 cd my-app
-pnpm install
+```
+
+Then set it up:
+
+```bash
 cp .env.example .env          # then set BETTER_AUTH_SECRET (openssl rand -base64 32)
 pnpm db:up                    # local Postgres in Docker, or point DATABASE_URL at Neon/Supabase
 pnpm db:generate && pnpm db:migrate
