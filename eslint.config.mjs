@@ -133,7 +133,15 @@ const eslintConfig = defineConfig([
       "import/consistent-type-specifier-style": "off",
     },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "drizzle/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "drizzle/**",
+    // Runtime files an editor extension (GitHub Copilot modernize) writes locally.
+    ".github/modernize/**",
+  ]),
 ]);
 
 export default eslintConfig;
